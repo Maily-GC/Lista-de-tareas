@@ -1,0 +1,141 @@
+:root{
+    --main-color: #22232b;
+    --box-shadow: 0 1px 6px 6px rgba(0, 0, 0, 0.1);
+    --bg-main: #f4f4f4;
+    --bg-yellow: #f4ffb0;
+    --bg-green: #37963b;
+    --bg-green-light: #b0ffb4;
+    --bg-red: #c63232;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body{
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: 400;
+    font-size: 16px;
+    margin: 0;
+}
+
+.header_main{
+    position: sticky;
+    bottom: 50px;
+    z-index: 1000;
+    background: var(--bg-main);
+    box-shadow: var(--box-shadow);
+    padding: 10px 20px;
+}
+
+.container.task-layout{
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    display: grid;
+    gap: 20px;
+}
+
+.task-panel{
+    padding: 20px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: var(--box-shadow);
+}
+
+.task-panel h2{
+    margin: 0 0 14px;
+    color: var(--main-color);
+    font-size: 1.25rem;
+}
+
+#lista-tareas .alert.task-color-0 {
+    background-color: #e8f2ff;
+    border-color: #c9ddf7;
+    color: #27476b;
+}
+
+#lista-tareas .alert.task-color-1 {
+    background-color: #f0eaff;
+    border-color: #dbcef5;
+    color: #49376b;
+}
+
+#lista-tareas .alert.task-color-2 {
+    background-color: #e5f6ed;
+    border-color: #c5e8d4;
+    color: #28553b;
+}
+
+#lista-tareas .alert.task-color-3 {
+    background-color: #fff0e4;
+    border-color: #f5d8c0;
+    color: #70472a;
+}
+
+#lista-tareas .alert.task-color-4 {
+    background-color: #ffeaf0;
+    border-color: #f3cbd7;
+    color: #713c4c;
+}
+
+.btn.btn-block.btn-primary{
+    background-color: var(--main-color);
+    border-color: var(--main-color);
+    font-weight: 600;
+}
+
+.footer_main{
+    width: 100%;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.d-block{
+    display: block;
+}
+
+.d-none{
+    display: none;
+}
+
+.line-through{
+    text-decoration: line-through;
+}
+
+@media (max-width: 576px) {
+    .header_main {
+        padding: 12px 14px;
+    }
+
+    .header_main h1 {
+        font-size: 1.5rem;
+    }
+
+    .container.task-layout {
+        padding: 14px;
+        gap: 14px;
+    }
+
+    .task-panel {
+        padding: 16px;
+    }
+
+    .task-panel h2 {
+        font-size: 1.1rem;
+    }
+
+    .btn.btn-block.btn-primary {
+        width: 100%;
+    }
+
+    #lista-tareas .alert {
+        padding: 10px 12px;
+    }
+
+    #lista-tareas .alert p {
+        overflow-wrap: anywhere;
+    }
+}
