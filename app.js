@@ -2,6 +2,7 @@ const form = document.getElementById("formulario");
 const input = document.getElementById("input");
 const taskList = document.getElementById("lista-tareas");
 const template = document.getElementById("template").content;
+const message = document.getElementById("mensaje");
 const taskColorCount = 5;
 let nextTaskColorIndex = 0;
 
@@ -45,22 +46,27 @@ taskList.addEventListener("click", (event) => {
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  //   console.log(event.target[0].value);
-  //   console.log(event.target.querySelector("input").value);
-  console.log(input?.value);
-
   setTasks(event);
+});
+
+input.addEventListener("input", () => {
+  if (input.value.trim() !== "") {
+    message.textContent = "";
+    message.classList.add("d-none");
+  }
 });
 
 const setTasks = (e) => {
   if (input.value.trim() === "") {
-    console.log("Está vacío...");
+    message.textContent = "No dejes el campo vacío";
+    message.classList.remove("d-none");
+    input.focus();
     return;
   }
 
   const task = {
     id: Date.now(),
-    text: input.value,
+    text: input.value.trim(),
     state: false,
     colorIndex: nextTaskColorIndex,
   };
@@ -68,7 +74,9 @@ const setTasks = (e) => {
   nextTaskColorIndex = (nextTaskColorIndex + 1) % taskColorCount;
   localStorage.setItem("nextTaskColorIndex", String(nextTaskColorIndex));
   //   console.log(tasks);
-  formulario.reset();
+  form.reset();
+  message.textContent = "";
+  message.classList.add("d-none");
   input.focus();
 
   printTasks();
